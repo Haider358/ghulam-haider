@@ -2,285 +2,570 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ghulam Haider — Senior Application & Web Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Ghulam Haider, Senior Application & Full Stack Developer" />
+  <title>Ghulam Haider | Portfolio</title>
   <style>
-    :root{
-      --text:#111;
-      --muted:#444;
-      --line:#e6e6e6;
-      --container-w:70%;
+    :root {
+      --bg: #07111f;
+      --panel: #0f172a;
+      --panel-2: #111c31;
+      --text: #e5eefc;
+      --muted: #9aa8c7;
+      --accent: #4f8cff;
+      --accent-2: #76e2ff;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.28);
     }
-    html,body{margin:0;padding:0;background:#f3f3f3;
-      font-family: Calibri, "Segoe UI", Arial, sans-serif;color:var(--text);}
-    a{color:inherit;text-decoration:underline}
-    /* Navbar */
-    .topnav{
-      position:fixed;top:0;left:0;right:0;height:60px;
-      background:#f8f8f8;box-shadow:0 1px 2px rgba(0,0,0,0.08);
-      display:flex;align-items:center;z-index:10;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #0b1426 60%, #111f38);
+      color: var(--text);
+      line-height: 1.7;
     }
-    .topnav-inner{width:var(--container-w);margin:auto;display:flex;justify-content:space-between;align-items:center;}
-    .topnav .brand{font-weight:bold;font-size:15px;letter-spacing:0.5px;}
-    .nav-links a{margin-left:18px;font-size:13px;color:#444;text-decoration:none;font-weight:600;}
-    .nav-links a:hover{color:#000}
-    /* Resume Card */
-    .page-wrap{display:flex;justify-content:center;padding:90px 20px 40px;}
-    .resume{width:var(--container-w);background:#fff;border:1px solid var(--line);
-      padding:34px;box-shadow:0 4px 18px rgba(0,0,0,0.05);}
-    /* Header */
-    .header{text-align:center;margin-bottom:14px;}
-    .name{font-size:32px;font-weight:700;margin:0;}
-    .title{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#555;margin-top:4px;}
-    .contact-line{font-size:13px;color:#444;margin-top:10px;}
-    .contact-line a{text-decoration:none;color:#0d6efd;font-weight:600;}
-    .divider{height:1px;background:var(--line);margin:16px 0;}
-    /* Sections */
-    .section{margin-bottom:20px;}
-    .section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;color:#000;}
-    .summary p,.job ul li,.projects li,.edu-list li,.contact-block p,.achievements ul li{font-size:14px;line-height:1.55;color:#222;}
-    /* Experience */
-    .job{margin-bottom:12px;}
-    .job-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;}
-    .job-title{font-weight:700;font-size:14px;}
-    .job-company{font-style:italic;font-size:13px;color:#555;}
-    .job-date{font-size:13px;color:#555;}
-    .job ul{margin:6px 0 0 20px;padding:0;}
-    /* Projects */
-    .projects ul{margin:0;padding-left:18px;}
-    .projects li{margin-bottom:8px;}
-    /* Skills */
-    .skill-list{display:flex;flex-wrap:wrap;gap:8px;}
-    .skill-pill{font-size:13px;padding:6px 10px;background:#f6f6f6;border:1px solid #ddd;border-radius:6px;}
-    /* Education */
-    .edu-list{margin:0;padding-left:18px;}
-    /* Footer */
-    .footer{text-align:center;color:#777;font-size:12px;margin-top:20px;}
-    @media (max-width:900px){:root{--container-w:94%}.resume{padding:20px}.name{font-size:26px}}
-    @media print{.topnav{display:none}body{background:#fff}.resume{border:0;box-shadow:none}}
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 24px 0 60px;
+      position: relative;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-card, .glass-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.16);
+      color: var(--accent-2);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      line-height: 1.1;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #02111f;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .stat-item strong { display: block; font-size: 1.05rem; }
+
+    .side-card {
+      padding: 24px;
+    }
+
+    .side-card h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-2);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .contact-list a { color: var(--text); }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section-body {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .timeline-meta {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .project-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+
+    .project-card a {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skills-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .skills-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: var(--accent-2);
+    }
+
+    .education-list, .achievement-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 28px;
+    }
+
+    .contact-box .btn { margin-top: 12px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 0 34px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .skills-grid, .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card, .section-body, .side-card { padding: 20px; }
+      .nav { justify-content: center; }
+      .nav-links { justify-content: center; }
+    }
   </style>
 </head>
 <body>
-
-  <!-- MAIN CONTENT -->
-  <div class="page-wrap">
-    <article class="resume">
-
-      <!-- Header -->
-      <header class="header">
-        <h1 class="name">GHULAM HAIDER</h1>
-        <div class="title"> Senior Application & Full Stack Developer | Software Engineer</div>
-        <div class="contact-line">
-          <a href="mailto:ghulamhaider40@gmail.com">ghulamhaider40@gmail.com</a> |
-          <span>0309 0275960</span>
-          |<span><Strong> WhatsApp: </strong> 0324 4236814</span> |
-          <a href="https://linkedin.com/in/ghulam-haider-419b211a1" target="_blank">LinkedIn</a> |
-          <span>Lahore, Pakistan</span>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">Ghulam Haider</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-      </header>
+      </nav>
 
-      <div class="divider"></div>
-
-      <!-- Summary -->
-      <section id="about" class="section summary">
-        <h2 class="section-title">Summary</h2>
-        <p>
-          Senior Application & Full Stack Developer with <strong>7+ years</strong> of experience building
-          <strong>scalable, high-performance web applications</strong> using
-          <strong>Laravel, Vue.js, GraphQL, and REST APIs</strong>.
-          Strong expertise in backend architecture, SPA development, reusable Vue components,
-          Laravel queues, jobs, policies, and performance optimization.
-          Proven experience delivering enterprise-grade event management systems,
-          membership portals, and payment-integrated platforms.
-          </p>
-      </section>
-    <!-- Skills -->
-     <section class="section">
-<h2 class="section-title">Technical Skills</h2>
-<div class="skill-list">
-  <span class="skill-pill">PHP</span>
-  <span class="skill-pill">Laravel</span>
-  <span class="skill-pill">GraphQL</span>
-  <span class="skill-pill">Vue.js</span>
-  <span class="skill-pill">Vue js 3</span>
-  <span class="skill-pill">Vue Router</span>
-  <span class="skill-pill">Vuex</span>
-  <span class="skill-pill">SPA Development</span>
-  <span class="skill-pill">Reusable Components</span>
-  <span class="skill-pill">CodeIgniter</span>
-  <span class="skill-pill">JavaScript</span>
-  <span class="skill-pill">HTML & CSS</span>
-  <span class="skill-pill">AJAX</span>
-  <span class="skill-pill">Bootstrap</span>
-  <span class="skill-pill">jQuery</span>
-  <span class="skill-pill">MySQL</span>
-  <span class="skill-pill">PostgreSQL</span>
-  <span class="skill-pill">Laravel Queues</span>
-  <span class="skill-pill">Laravel Jobs</span>
-  <span class="skill-pill">Policies & Gates</span>
-  <span class="skill-pill">Authentication</span>
-  <span class="skill-pill">API Security</span>
-  <span class="skill-pill">Git / GitHub</span>
-  <span class="skill-pill">Postman</span>
-  <span class="skill-pill">Agile / Scrum</span>
-  <span class="skill-pill">Performance Optimization</span>
-</div>
-</section>
-
-<!-- Experience -->
-<section class="section">
-
-      <!-- Experience -->
-      <section id="experience" class="section">
-        <h2 class="section-title">Professional Experience</h2>
-        <div class="job">
-          <div class="job-head">
-            <div>
-              <div class="job-title">Application Developer</div>
-              <div class="job-company">Index Holding — Lahore</div>
-            </div>
-            <div class="job-date">Aug 2023 – Present</div>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="eyebrow">Senior Application & Full Stack Developer</span>
+          <h1>Building scalable web platforms with Laravel, Vue.js, and modern AI workflows.</h1>
+          <p>I create high-performance applications for events, memberships, payments, and enterprise portals. With 7+ years of experience, I turn complex business needs into clean, reliable digital solutions.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:ghulamhaider40@gmail.com">Let’s Connect</a>
+            <a class="btn btn-secondary" href="#projects">See My Work</a>
           </div>
-          <ul>
-            <li>Designed and developed a full-scale <strong>event management platform</strong> handling exhibitors, attendees, sessions, and multi-edition events.</li>
-            <li>Implemented <strong>attendee registration workflows</strong> including categories, pricing rules, eligibility checks, and approval flows.</li>
-            <li>Built <strong>Laravel + GraphQL</strong> backend with modular services, resolvers, and role-based access control (RBAC).</li>
-            <li>Developed <strong>Vue.js SPA dashboards</strong> using Composition API with reusable components for registrations, badges, and attendee management.</li>
-            <li>Integrated <strong>QR code-based check-in system</strong> for attendees and exhibitors with real-time validation.</li>
-            <li>Implemented <strong>payment, refund, and transaction tracking</strong> across multiple registration types.</li>
-            <li>Added <strong>automated reports, attendee exports, and background jobs</strong> using Laravel queues and Excel for large datasets.</li>
-            <li>Optimized registration and attendee queries to support <strong>high-volume concurrent registrations</strong>.</li>
+          <div class="stats">
+            <div class="stat-item"><strong>7+ Years</strong>Product engineering and software delivery</div>
+            <div class="stat-item"><strong>Laravel + Vue</strong>Full-stack architecture and SPA development</div>
+            <div class="stat-item"><strong>AI-Enabled</strong>Cursor AI, Windsurf, GitHub Copilot</div>
+          </div>
+        </div>
+
+        <div class="hero-card side-card">
+          <h3>Quick Info</h3>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:ghulamhaider40@gmail.com">ghulamhaider40@gmail.com</a></li>
+            <li><strong>Phone:</strong> 0309 0275960</li>
+            <li><strong>WhatsApp:</strong> 0324 4236814</li>
+            <li><strong>Location:</strong> Lahore, Pakistan</li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ghulam-haider-tech" target="_blank" rel="noopener noreferrer">ghulam-haider-tech</a></li>
           </ul>
         </div>
-        <div class="job">
-          <div class="job-head">
-            <div>
-              <div class="job-title">Senior Backend Developer</div>
-              <div class="job-company">Icustom — Lahore</div>
-            </div>
-            <div class="job-date">Aug 2020 – Aug 2023</div>
-          </div>
-          <ul>
-            <li>Developed Laravel-based system integrated with HMRC APIs for VAT submissions.</li>
-            <li>Automated tax data processing & compliance reporting for UK businesses.</li>
-            <li>Built Vue.js dashboards for financial summaries and submissions.</li>
-            <li>Ensured compliance with UK government security standards.</li>
-          </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <span>Developer • Problem Solver • Builder</span>
+      </div>
+      <div class="section-body about-grid">
+        <div>
+          <p>Senior Application & Full Stack Developer with 7+ years of experience building scalable, high-performance web applications using Laravel, Vue.js, GraphQL, and REST APIs. I specialize in backend architecture, reusable frontend components, queues/jobs, policies, and performance tuning.</p>
+          <p>My experience spans event management systems, membership portals, payment-integrated platforms, and AI-assisted development workflows that improve delivery speed and quality.</p>
         </div>
-        <div class="job">
-          <div class="job-head">
-            <div>
-              <div class="job-title">Web Developer</div>
-              <div class="job-company">Programmers Force — Lahore</div>
-            </div>
-            <div class="job-date">May 2019 – Apr 2020</div>
+        <div>
+          <h3 style="margin-top:0;">Core Strengths</h3>
+          <div class="pill-list">
+            <span class="pill">Laravel</span>
+            <span class="pill">Vue.js</span>
+            <span class="pill">GraphQL</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Performance Optimization</span>
+            <span class="pill">RBAC & Security</span>
           </div>
-          <ul>
-            <li>Developed REST APIs and admin dashboards using Laravel.</li>
-            <li>Collaborated with frontend teams to deliver projects ahead of schedule.</li>
-          </ul>
         </div>
-        <div class="job">
-          <div class="job-head">
-            <div>
-              <div class="job-title">Web Developer</div>
-              <div class="job-company">Ranglerz Digital Marketing — Lahore</div>
-            </div>
-            <div class="job-date">May 2017 – May 2019</div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <span>Technical stack and tools</span>
+      </div>
+      <div class="section-body skills-grid">
+        <div class="skills-card">
+          <h3>Backend</h3>
+          <div class="pill-list">
+            <span class="pill">PHP</span>
+            <span class="pill">Laravel</span>
+            <span class="pill">CodeIgniter</span>
+            <span class="pill">GraphQL</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">PostgreSQL</span>
           </div>
-          <ul>
-            <li>Delivered client projects using Laravel, Bootstrap, and jQuery.</li>
-            <li>Built full-stack solutions for marketing campaigns and branding portals.</li>
-          </ul>
         </div>
-      </section>
+        <div class="skills-card">
+          <h3>Frontend</h3>
+          <div class="pill-list">
+            <span class="pill">Vue.js</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">HTML & CSS</span>
+            <span class="pill">Bootstrap</span>
+            <span class="pill">jQuery</span>
+            <span class="pill">AJAX</span>
+            <span class="pill">Livewire</span>
+          </div>
+        </div>
+        <div class="skills-card">
+          <h3>Workflow & AI</h3>
+          <div class="pill-list">
+            <span class="pill">Git / GitHub</span>
+            <span class="pill">Postman</span>
+            <span class="pill">Agile / Scrum</span>
+            <span class="pill">Cursor AI</span>
+            <span class="pill">Windsurf</span>
+            <span class="pill">GitHub Copilot</span>
+            <span class="pill">ChatGPT</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- Projects -->
-      <section id="projects" class="section projects">
-        <h2 class="section-title">Projects</h2>
-        <ul>
-          <li><strong>Gibbay – E-commerce Platform</strong> — <a href="https://gibbay.com" target="_blank">gibbay.com</a>  
-          Developed scalable backend and UI using Laravel, Bootstrap, and jQuery.</li>
-          <li><strong>Quran – Multilingual Quran App</strong> — <a href="https://leskoranen.no/koran/" target="_blank">leskoranen.no</a>  
-          Built multilingual Quran app with Laravel, optimized for cross-device usage.</li>
-          <li><strong>Cookies Banner – GDPR Compliance Tool</strong> — <a href="https://seersco.com" target="_blank">seersco.com</a>  
-          Created GDPR-compliant cookie banner in Vue.js integrated with Laravel.</li>
-           <li><strong>Online Registration</strong> — <a href="https://onlinev2.index.ae/linkedin/9ZhDG/devz" target="_blank">Event Registration</a>  
-          Created Online Registration in Vue.js integrated with Laravel Graphql.</li>
-         <li><strong>Index Membership Portal — Membership & Payment System</strong> 
-         <br> Developed a membership platform integrated with Laravel GraphQL backend and Vue.js frontend. Implemented membership purchase flow, digital cards, and payment gateways (CyberSource). Enabled role-based access </li>
-          <li><strong>E-Vent — Event Management CRM</strong> 
-         <br><ul>
-  <li>Designed and developed modules for <strong>event creation, booth allocation, registration workflows, and lead tracking</strong>.</li>
-  <li>Implemented <strong>dynamic email templates</strong> with variable placeholders for personalized communication across multiple event workflows.</li>
-  <li>Built <strong>DTCM (Dubai Tourism) integration</strong> for compliance with local registration and event regulations.</li>
-  <li>Developed <strong>flexible configuration modules</strong> for <strong>registration categories, items, and option mappings</strong>, enabling dynamic rule-based pricing and eligibility.</li>
-  <li>Added <strong>payment method configurations</strong> supporting multiple gateways and transaction modes, including refund and reconciliation logic.</li>
-  <li>Implemented <strong>event and edition settings</strong> for managing schedules, visibility, and registration periods.</li>
-  <li>Built <strong>user configuration and role-based access control (RBAC)</strong> to define granular permissions for admins, exhibitors, and staff.</li>
-  <li>Automated <strong>report generation and exports</strong> using Laravel Queues and Excel, optimized for large datasets.</li>
-  <li>Integrated <strong>real-time dashboards</strong> and <strong>activity logs</strong> to monitor user engagement, booth statistics, and registration metrics.</li>
-</ul></li>
-         <li><strong>Group Registration Portal — Multi-user Registration Platform</strong> 
-         <br>Created a scalable group registration system for event participants. Implemented GraphQL mutations and advanced filtering, with Excel export jobs optimized using Laravel chunk processing and queue jobs.</li>
-          <li><strong>Exhibitor Portal — Trade Visitor & Exhibitor Management</strong> 
-         <br>Enhanced exhibitor workflows with category configuration, approval workflows, and registration limits. Integrated Vue.js data tables with dynamic filtering, and optimized backend performance using GraphQL resolvers and Eloquent relationships.</li>
-          <li><strong>Quran Reader Web Application</strong> 
-         <br>Developed a modern, user-friendly Quran reading interface featuring Arabic text, translations, audio recitation, and surah navigation. The system includes dynamic verse highlighting, multilingual support, and a clean, responsive UI similar to professional Quran platforms. Implemented structured chapter and verse navigation, selectable reciters, and an intuitive reading layout combining Arabic text with translations for improved usability.
-         <ul>
-          <li><strong>Key Features</strong> 
-            <li>Surah and verse navigation with real-time switching</li>
-            <li>Arabic text rendering with translation support</li>
-            <li>Audio playback with selectable reciters</li>
-            <li>Highlighted verses and tafsir/notes pop-ups</li>
-            <li>Clean, responsive UI optimized for reading</li>
-            <li>Supports multiple languages (e.g., English, Norwegian, etc.)</li>
-       </li>
-       </ul>
-        </ul>
+    <section id="experience">
+      <div class="section-title">
+        <h2>Experience</h2>
+        <span>Career highlights</span>
+      </div>
+      <div class="section-body timeline">
+        <div class="timeline-item">
+          <h3>Application Developer — Index Holding</h3>
+          <div class="timeline-meta">Aug 2023 – Present • Lahore</div>
+          <p>Built a full-scale event management platform handling exhibitors, attendees, sessions, registration flows, badges, QR check-in, payments, and reporting. Developed a Laravel + GraphQL backend and Vue.js SPA dashboards with reusable components.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Senior Backend Developer — Icustom</h3>
+          <div class="timeline-meta">Aug 2020 – Aug 2023 • Lahore</div>
+          <p>Developed Laravel-based systems integrated with HMRC APIs for VAT submissions and compliance reporting, with Vue.js dashboards for financial summaries and secure government-standard workflows.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Web Developer — Programmers Force</h3>
+          <div class="timeline-meta">May 2019 – Apr 2020 • Lahore</div>
+          <p>Created REST APIs and admin dashboards using Laravel and collaborated closely with frontend teams to deliver projects ahead of schedule.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Web Developer — Ranglerz Digital Marketing</h3>
+          <div class="timeline-meta">May 2017 – May 2019 • Lahore</div>
+          <p>Delivered client projects with Laravel, Bootstrap, and jQuery, building full-stack solutions for branding portals and marketing campaigns.</p>
+        </div>
+      </div>
+    </section>
 
-      </section>
+    <section id="projects">
+      <div class="section-title">
+        <h2>Featured Projects</h2>
+        <span>Selected work</span>
+      </div>
+      <div class="section-body project-grid">
+        <div class="project-card">
+          <h3>Gibbay</h3>
+          <p>Scalable e-commerce platform built with Laravel, Bootstrap, and jQuery.</p>
+          <a href="https://gibbay.com" target="_blank" rel="noopener noreferrer">Visit site</a>
+        </div>
+        <div class="project-card">
+          <h3>Quran App</h3>
+          <p>Multilingual Quran application with responsive reading, audio recitation, and chapter navigation.</p>
+          <a href="https://leskoranen.no/koran/" target="_blank" rel="noopener noreferrer">Visit site</a>
+        </div>
+        <div class="project-card">
+          <h3>Online Registration Platform</h3>
+          <p>Vue.js-based registration experience integrated with Laravel GraphQL.</p>
+          <a href="https://onlinev2.index.ae/linkedin/9ZhDG/devz" target="_blank" rel="noopener noreferrer">View demo</a>
+        </div>
+        <div class="project-card">
+          <h3>Index Membership Portal</h3>
+          <p>Membership and payment system with digital cards, role-based access, and gateway integration.</p>
+        </div>
+        <div class="project-card">
+          <h3>E-Vent CRM</h3>
+          <p>Event management CRM with booth allocation, registration rules, dynamic emails, payments, reporting, and RBAC.</p>
+        </div>
+        <div class="project-card">
+          <h3>Exhibitor Portal</h3>
+          <p>Workflow-driven exhibitor management system with approvals, filters, and optimized GraphQL performance.</p>
+        </div>
+      </div>
+    </section>
 
-  
-
-      <!-- Achievements -->
-      <section id="achievements" class="section achievements">
-        <h2 class="section-title">Key Achievements</h2>
-        <ul>
+    <section id="achievements">
+      <div class="section-title">
+        <h2>Key Achievements</h2>
+        <span>Impact and outcomes</span>
+      </div>
+      <div class="section-body">
+        <ul class="achievement-list">
           <li>Improved system performance by 40% through SQL query optimization.</li>
-          <li>Developed secure authentication flows with OAuth2 and JWT.</li>
+          <li>Built secure authentication flows with OAuth2 and JWT.</li>
+          <li>Implemented AI-powered development workflows that reduced delivery time by 30%.</li>
+          <li>Delivered payment-integrated registrations and enterprise event systems at scale.</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Education -->
-      <section id="education" class="section">
-        <h2 class="section-title">Education</h2>
-        <ul class="edu-list">
-          <li><strong>BSCS</strong> – Qarshi University, Lahore (2017) | GPA: 3.0</li>
-          <li><strong>CIT (DAE)</strong> – GCT Raiwind Road, Lahore (2013) | Score: 70%</li>
-          <li><strong>Matric</strong> – Govt. High School Kot Radha Kishan (2009) | Score: 70%</li>
+    <section id="education">
+      <div class="section-title">
+        <h2>Education</h2>
+        <span>Academic background</span>
+      </div>
+      <div class="section-body">
+        <ul class="education-list">
+          <li><strong>BSCS</strong> — Qarshi University, Lahore (2017) | GPA: 3.0</li>
+          <li><strong>CIT (DAE)</strong> — GCT Raiwind Road, Lahore (2013) | Score: 70%</li>
+          <li><strong>Matric</strong> — Govt. High School Kot Radha Kishan (2009) | Score: 70%</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <div class="footer">
-    &copy; <span id="year"></span> — <span>Ghulam Haider</span> — Senior Application & Web Developer
-  </div>
-    </article>
-  </div>
+    <section id="contact">
+      <div class="section-body contact-box">
+        <h2 style="margin-top:0;">Let’s build something impactful together.</h2>
+        <p>Open to discussing web applications, enterprise platforms, event systems, and modern full-stack development.</p>
+        <a class="btn btn-primary" href="mailto:ghulamhaider40@gmail.com">Contact Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Ghulam Haider — Senior Application & Full Stack Developer
+  </footer>
 
   <script>
-     document.getElementById("year").textContent = new Date().getFullYear();
-    document.querySelectorAll('.nav-links a').forEach(a=>{
-      a.addEventListener('click',function(e){
-        e.preventDefault();
-        const id=this.getAttribute('href');
-        const el=document.querySelector(id);
-        if(el){
-          const top=el.getBoundingClientRect().top+window.scrollY-65;
-          window.scrollTo({top,behavior:'smooth'});
-        }
-      });
-    });
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
